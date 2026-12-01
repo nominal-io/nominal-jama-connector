@@ -32,3 +32,12 @@ jobs:
           name: docs
           path: docs/_build/dirhtml
           retention-days: 7
+
+  # The check main's ruleset requires: a theme bump PR needs a passing docs build, and any other PR
+  # passes whatever the docs build did. See nominal-sphinx-theme's README, "Docs gate".
+  docs-gate:
+    needs: build-docs
+    if: always()
+    uses: nominal-io/nominal-sphinx-theme/.github/workflows/docs-gate.yml@a8d27a0d829826939612c26926257ce5a83090af # main, 2026-11-25
+    with:
+      docs-result: ${{ needs.build-docs.result }}

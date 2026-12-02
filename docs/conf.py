@@ -22,6 +22,7 @@ extensions = [
     "sphinx_design",
     "sphinx_copybutton",
     "sphinx.ext.autodoc",
+    "sphinx.ext.autosummary",
     "sphinx.ext.napoleon",
     "sphinx_click",
     "nominal_sphinx_theme",
@@ -36,6 +37,11 @@ napoleon_google_docstring = True
 napoleon_numpy_docstring = False
 autodoc_member_order = "bysource"
 autodoc_typehints = "description"
+
+# Each module's page in reference/api/ lists its objects in a table, and autosummary writes a page for
+# each one next to it, from the templates in _templates/autosummary/.
+autosummary_generate = True
+templates_path = ["_templates"]
 
 # CLAUDE.md holds the rules for writing these pages; it isn't one
 exclude_patterns = ["_build", "CLAUDE.md"]
@@ -57,6 +63,8 @@ html_theme_options = theme_options(
         {"title": "Guides", "url": "guides/index"},
         {"title": "Reference", "url": "reference/index"},
     ],
+    # the sidebar lists pages only; an object's page is reached from its module's table
+    toctree_maxdepth=1,
 )
 
 # Click help is plain text for the terminal, but sphinx-click renders it as reST, which links bare

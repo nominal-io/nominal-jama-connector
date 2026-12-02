@@ -66,6 +66,6 @@ checks = replace(checks, checks=tuple(c for c in checks.checks if not c.descript
 
 Keep each description's last line, the link to Jama Connect: both outputs find a requirement's check by it.
 
-[Python API](../reference/api.md) documents every function and class.
+The [Python API](../reference/index.md#python-api) reference documents every function and class.
 
 Jama Connect® is a registered trademark of Jama Software, Inc.

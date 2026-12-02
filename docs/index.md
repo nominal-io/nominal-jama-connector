@@ -33,7 +33,21 @@ guides/python
 reference/index
 reference/cli
 reference/files
-reference/api
+```
+
+```{toctree}
+:hidden:
+:caption: Python API
+
+reference/api/agent_plan
+reference/api/checks
+reference/api/config
+reference/api/files
+reference/api/kinds
+reference/api/markers
+reference/api/nominal_sync
+reference/api/pipeline
+reference/api/requirements
 ```
 
 ## Two ways to build the checklist

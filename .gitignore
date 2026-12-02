@@ -227,3 +227,6 @@ jama-checks.toml
 /test-cases.json
 /test-checks.json
 /test-checks-plan.md
+
+# autosummary stubs, written next to the module pages in docs/reference/api/
+/docs/reference/api/nominal_checks_from_jama.*.rst

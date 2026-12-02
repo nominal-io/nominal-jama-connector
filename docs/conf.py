@@ -5,6 +5,7 @@ GitHub Pages, and the Nominal docs hub (nominal-io/pub-docs) pulls it from there
 /tools/jama/.
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -57,3 +58,17 @@ html_theme_options = theme_options(
         {"title": "Reference", "url": "reference/index"},
     ],
 )
+
+# Click help is plain text for the terminal, but sphinx-click renders it as reST, which links bare
+# URLs and turns -- into an en dash. Show URLs and options as code in the docs only.
+HELP_CODE = re.compile(r"(https?://\S+?|--[a-z][\w-]*)(?=[,.;:)]?(?:\s|$))")
+
+
+def help_as_code(app, ctx, lines):
+    for i, line in enumerate(lines):
+        if line.startswith("    "):  # help text, not the ".. option::" line
+            lines[i] = HELP_CODE.sub(r"``\1``", line)
+
+
+def setup(app):
+    app.connect("sphinx-click-process-options", help_as_code)

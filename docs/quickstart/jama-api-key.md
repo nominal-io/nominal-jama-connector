@@ -17,7 +17,7 @@ It reads only what your Jama Connect account can see.
 % SCREENSHOT: the new client ID and secret, after Create API Credentials
 
 If you close the window before copying the secret, create new credentials.
-Jama Connect's help has the same steps: [Set API credentials](https://help.jamasoftware.com/en/get-started/setting-up-your-work-environment/set-api-credentials.html).
+Jama Connect's help has the same steps: [Set API credentials](https://help.jamasoftware.com/ah/en/get-started/setting-up-your-work-environment/set-api-credentials.html).
 
 ## Use them
 
